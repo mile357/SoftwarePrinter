@@ -97,7 +97,7 @@
   - Avoid POSIX-only format flags (e.g., use `strftime("%I:%M %p").lstrip("0")` instead of `%-I`).
   - Register a graceful `SIGTERM` handler in Python servers so Docker PID 1 stops cleanly without waiting 10 seconds for `SIGKILL`.
   - Provide a lightweight `GET /api/health` endpoint (no heavy scans) for container healthchecks.
-  - Run Docker containers as a non-root user (`appuser`) with clean volume permissions.
+  - Run Docker containers as a non-root user (`appuser`) and default to named Docker volumes so write permissions work out of the box on Linux, Raspberry Pi, and NAS hosts without host `chown` friction (document bind mounts as an opt-in for direct host file editing).
 
 ---
 

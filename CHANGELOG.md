@@ -5,6 +5,13 @@ See [`evolution/UPDATING.md`](evolution/UPDATING.md) for how to propose and reco
 
 ---
 
+## [1.0.1] — 2026-11-30
+
+### Refined
+- **`core/architecture.md`**: Clarified Docker non-root `appuser` volume guidance to default to named Docker volumes (avoiding Linux/NAS/Raspberry Pi `chown` permission errors) while documenting host bind mounts as an opt-in.
+
+---
+
 ## [1.0.0] — Initial Synthesis
 
 Synthesized the complete personal software factory operating system from real-world iterations across prior self-hosted projects (household coordination wall hub and self-hosted life-skills mastery platform), unified under Steve Krug's *Don't Make Me Think* philosophy and lightweight Compound Engineering.
