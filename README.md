@@ -2,55 +2,89 @@
 
 **A personal software factory — scaled for an individual builder and their AI co-architect.**
 
-Industrial factories are built for corporations. **3D printers** are built for individuals. **SoftwarePrinter** is a living operating manual, design philosophy, and engineering specification that lets any Large Language Model (LLM) produce software aligned with the Builder's taste, architecture standards, and collaboration workflow right out of the gate — without re-explaining preferences on every new project.
+`LLM-Agnostic` · `Pure Markdown` · `Zero Dependencies` · `Public Beta`
 
 ---
 
-## Core Philosophy in One Minute
+## What Is SoftwarePrinter?
 
-1. **Don't Make Me Think** *(Steve Krug)* — Interfaces should be self-evident, scannable, calm, and spatially stable. Content, not chrome. Direct manipulation over parallel control panels.
-2. **Co-Architect First, Implementer Second** — Think before coding. Lay out clear trade-offs, invoke domain review panels for non-trivial decisions, map edge cases up front, and execute cleanly once approved.
-3. **Zero-Dependency, Modular Craft** — Favor durable platform primitives (e.g., Python 3 stdlib + SQLite, native ES modules, vanilla CSS/SVG) organized into small, decoupled, drop-in modules that still run untouched five years from now.
-4. **Compound Engineering** *(inspired by [Every](https://every.to))* — Every non-obvious bug, invariant, or UX lesson is captured back into institutional memory (`docs/solutions/` locally, or promoted here when universal) so every project starts smarter than the last.
-5. **Respect the Human & the Hardware** — Build for real devices (wall touchscreens, phones, laptops, offline paper) and real people (plain language, intrinsic motivation, non-destructive persistence, zero accidental traps).
+Every time you start a new project with an AI coding assistant, you end up re-explaining the same things: *don't jump straight into code before we weigh trade-offs; keep the UI calm and clutter-free; split modules cleanly; watch out for caching and edge cases; don't auto-commit my repo.*
 
----
+People talk about "software factories," but factories are built for corporations. **3D printers** are built for individuals.
 
-## How to Use SoftwarePrinter
+**SoftwarePrinter** is a living operating manual, design philosophy, and engineering specification you hand to *any* LLM at the start of a session so it builds software aligned with your taste, architecture standards, and workflow right out of the gate. It is pure, modular Markdown — no frameworks, no vendor lock-in, and no giant monolithic system prompt to paste into every chat.
 
-### For an LLM / AI Coding Assistant
-Start by reading **[`PRINTER.md`](PRINTER.md)**. It is the canonical entry point with a fast boot sequence, routing table, non-negotiable defaults, and instructions for loading only the modules relevant to the current task.
-
-### For a Human Starting a New Project
-1. Point your AI assistant to this repository (local path or GitHub URL) and say:
-   > *"Read `PRINTER.md` in SoftwarePrinter and follow it for this project."*
-2. Copy **[`templates/PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md)** into your new project's root as `AGENTS.md` and fill in only the project-specific details.
-3. Create `docs/CONTRACTS.md` (from **[`templates/CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md)**) and `docs/solutions/README.md` (from **[`templates/SOLUTION_NOTE.md`](templates/SOLUTION_NOTE.md)**) to hold project-local truth and institutional memory.
-
-### For Anyone Forking SoftwarePrinter
-All documents use generic roles (**Builder** and **Agent**) so you can fork this repository and tailor it to your own taste, stack, and panels.
+> **Status: Public Beta.** The core system, review panels, and project templates are ready for everyday use. We're actively field-testing it on real projects and refining it as new edge cases surface.
 
 ---
 
-## Repository Map
+## What Makes It Different
 
-| Path | Purpose | When an LLM Should Read It |
-| :--- | :--- | :--- |
-| **[`PRINTER.md`](PRINTER.md)** | **Canonical LLM Entry Point** — boot protocol, routing table, golden rules, verification gate. | **Always** (start of every session). |
-| **[`core/collaboration.md`](core/collaboration.md)** | Collaboration contract: Co-Architect First, Compound Engineering loop, Builder strengths vs. AI ownership, communication & Git discipline. | **Always** (session start / planning). |
-| **[`core/blind-spots.md`](core/blind-spots.md)** | The 4 proactive blind-spot checklists the AI must catch before and during implementation. | **Always** before designing, coding, or reviewing. |
-| **[`core/design-philosophy.md`](core/design-philosophy.md)** | Complete UI/UX system rooted in Steve Krug's *Don't Make Me Think*: Content Not Chrome, Direct Manipulation, Spatial Stability, Progressive Disclosure, Visual Systems, and Copy. | Whenever designing, modifying, or auditing UI/UX. |
-| **[`core/architecture.md`](core/architecture.md)** | Software architecture standards: modular-by-default, uniform abstractions, drop-in contracts, zero-dependency stack, persistence, security, caching, testing, and deployment. | Whenever designing systems, APIs, schemas, backends, or deployments. |
-| **[`core/panels.md`](core/panels.md)** | Named **Advisory Review Panels** (Design, Architecture, Content & Curriculum) plus Research & Fresh-Eyes Audit protocols. | Whenever a panel is invoked by name, or during major design/research/content decisions. |
-| **[`evolution/UPDATING.md`](evolution/UPDATING.md)** | Self-improvement protocol: how and when to propose, promote, prune, and version updates to SoftwarePrinter. | Whenever a new universal preference, failure mode, or design lesson emerges. |
-| **[`evolution/DESIGN_EVOLUTION.md`](evolution/DESIGN_EVOLUTION.md)** | Case-study lineage of real before/after shifts that shaped these rules — teaches *taste*, not just checklists. | During deep UI/architecture design or onboarding to the Builder's taste. |
-| **[`templates/`](templates/)** | Ready-to-use starters: [`PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md), [`CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md), [`SOLUTION_NOTE.md`](templates/SOLUTION_NOTE.md). | When bootstrapping a new repository or logging a solution note. |
-| **[`CHANGELOG.md`](CHANGELOG.md)** | Versioned record of how this system has evolved over time. | When updating SoftwarePrinter. |
+Most AI instruction files are either vague wish lists (*"write clean code"*) or brittle tool-specific configs. SoftwarePrinter treats AI pair programming as a repeatable craft:
+
+- **Progressive Loading for LLMs ([`PRINTER.md`](PRINTER.md))**: Instead of dumping thousands of words into every prompt, agents read one compact boot file and load only the specific playbook needed for the current task (UI design, architecture, panels, or self-improvement).
+- **Co-Architect First, Implementer Second ([`core/collaboration.md`](core/collaboration.md))**: Agents don't reflexively start writing code when you ask a design question. They lay out trade-offs, give a candid recommendation, map edge cases up front, and execute cleanly once you approve.
+- **Taste Backed by Mechanical Tests ([`core/design-philosophy.md`](core/design-philosophy.md))**: Rooted in Steve Krug's *Don't Make Me Think*, visual minimalism is translated into concrete pre-code checks — *Content, Not Chrome*, *One Surface, Not Two*, *Selection IS Preview*, *Spatial Stability*, and *Zero Double-Gate Tax*.
+- **Explicit Blind-Spot Guardrails ([`core/blind-spots.md`](core/blind-spots.md))**: Clearly separates what the human builder brings (vision, minimalism, product scope) from the four failure modes the AI must proactively catch before coding (boundary state matrices, first-time discoverability, real-hardware data entry, and multi-device lifecycle/caching).
+- **Named Advisory Review Panels ([`core/panels.md`](core/panels.md))**: Stress-test non-trivial decisions by invoking a candid, multi-lens panel by name — **Design Review Panel**, **Architecture Panel**, or **Content & Curriculum Review Panel** — before writing a line of code.
+- **Built to Compound & Self-Improve ([`evolution/UPDATING.md`](evolution/UPDATING.md))**: Inspired by [Every](https://every.to)'s *Compound Engineering*, project-specific gotchas live in each repo's `docs/solutions/`, while universal lessons get promoted back into SoftwarePrinter so every project starts smarter than the last.
+
+---
+
+## How It Was Created
+
+SoftwarePrinter wasn't written as abstract theory. It was extracted from the real git histories, design pivots, code reviews, and `docs/solutions/` notes of multiple self-hosted, zero-dependency applications built through iterative human + AI pair programming — from a wall-mounted household touchscreen dashboard to a self-hosted life-skills mastery platform.
+
+Instead of copying and pasting evolving preference files from one project to the next, every recurring design correction, architectural invariant, and panel rubric was distilled into a single generic, reusable system — complete with a before-and-after **[Design Evolution Log](evolution/DESIGN_EVOLUTION.md)** so future LLMs learn the *reasoning* behind each rule, not just the checklist.
+
+---
+
+## Ways to Use & Adopt It
+
+### 1. Point Any LLM Directly at This Repo (Fastest)
+At the start of a session with any AI coding assistant (Claude, Gemini, Codex, Cursor, Antigravity, etc.), reference the GitHub URL or a local clone:
+
+> *"Read `PRINTER.md` in SoftwarePrinter and follow it for this project."*
+
+The agent will boot from [`PRINTER.md`](PRINTER.md), honor the seven non-negotiable defaults, and pull in `core/*.md` only as needed.
+
+### 2. Bootstrap a New Project Repo
+Keep your project repo lean by referencing SoftwarePrinter for universal standards and keeping only project-specific rules local:
+
+1. Copy **[`templates/PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md)** into your repo root as `AGENTS.md` and fill in your project's purpose, hardware target, and test command.
+2. Copy **[`templates/CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md)** to `docs/CONTRACTS.md` as your single source of truth for schemas, APIs, and module boundaries.
+3. Copy **[`templates/SOLUTION_NOTE.md`](templates/SOLUTION_NOTE.md)** to `docs/solutions/README.md` to capture project-local gotchas as you build.
+
+### 3. Fork It Into Your Own Personal Software Printer
+Every file uses generic roles (**Builder** and **Agent**) with zero personal names or machine paths. Fork this repository to make it yours:
+- Swap the default zero-dependency stack in [`core/architecture.md`](core/architecture.md) for your preferred stack (Go, Rust, TypeScript, Rails, etc.).
+- Tune [`core/blind-spots.md`](core/blind-spots.md) to the specific mistakes *you* tend to overlook.
+- Add or customize panelists in [`core/panels.md`](core/panels.md) for your domain.
+- Use [`evolution/UPDATING.md`](evolution/UPDATING.md) so your AI assistants help you refine your printer over time.
+
+---
+
+## Inside the Repository
+
+| Path | What It Covers |
+| :--- | :--- |
+| **[`PRINTER.md`](PRINTER.md)** | Canonical LLM entry point: boot sequence, routing table, golden rules, verification gate. |
+| **[`core/collaboration.md`](core/collaboration.md)** | Builder vs. Agent ownership, Co-Architect First workflow, Compound Engineering loop, review triage, Git discipline. |
+| **[`core/blind-spots.md`](core/blind-spots.md)** | Proactive checklists for boundary matrices, discoverability, hardware ergonomics, and concurrency/caching. |
+| **[`core/design-philosophy.md`](core/design-philosophy.md)** | Steve Krug UX spine, Content Not Chrome, Direct Manipulation tests, spatial stability, progressive disclosure, visual systems, copy. |
+| **[`core/architecture.md`](core/architecture.md)** | Modular-by-default, uniform abstractions, drop-in contracts, zero-dependency craft, SQLite/security/caching invariants, 3-tier deployment. |
+| **[`core/panels.md`](core/panels.md)** | Named Advisory Review Panels (Design, Architecture, Content & Curriculum), zero-hallucination research vetting, Fresh-Eyes Audits. |
+| **[`evolution/UPDATING.md`](evolution/UPDATING.md)** | Self-improvement governance: when and how to promote lessons, resolve conflicts, and prune bloat. |
+| **[`evolution/DESIGN_EVOLUTION.md`](evolution/DESIGN_EVOLUTION.md)** | Real before/after case studies showing how these preferences evolved in practice. |
+| **[`templates/`](templates/)** | Drop-in starters: [`PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md), [`CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md), [`SOLUTION_NOTE.md`](templates/SOLUTION_NOTE.md). |
+| **[`CHANGELOG.md`](CHANGELOG.md)** | Versioned history of system updates. |
 
 ---
 
 ## Influences & Attribution
 
+SoftwarePrinter stands on the shoulders of thinkers and practitioners whose ideas shaped its core loops:
+
 - **Compound Engineering**: Inspired by [Every](https://every.to) (`every.to`).
-- **UX & Usability**: Heavily influenced by Steve Krug's *Don't Make Me Think*.
-- **Advisory Review Frameworks**: Draws on Robert Marzano (proficiency scales), Dr. Thomas Gordon (P.E.T. / T.E.T. / L.E.T.), and BJ Fogg (*Tiny Habits*, `B = MAP`).
+- **UX & Usability**: Grounded in Steve Krug's *Don't Make Me Think*.
+- **Advisory Panel Frameworks**: Draws on Robert Marzano (proficiency scales & mastery architecture), Dr. Thomas Gordon (P.E.T. / T.E.T. / L.E.T.), and BJ Fogg (*Tiny Habits*, `B = MAP`).
