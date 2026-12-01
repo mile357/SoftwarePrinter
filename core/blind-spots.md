@@ -23,6 +23,7 @@ Explicitly map out the state-transition and boundary matrix for any spatial layo
   - Distinguish between an **omitted** key (preserve existing value) and an **explicit `null` / `{}`** value (reset/clear to default) in update APIs.
 - **Failure & Malformed Input Paths**:
   - What happens on empty `{}` request bodies (must never wipe stored state), malformed external dates/feeds (skip the bad item, don't abort the entire feed), transient DNS/upstream glitches (serve last-known cached data), corrupted JSON on disk (self-heal instead of crash-looping), or a broken drop-in module (isolate via error boundary)?
+  - **Distinguish unreachable servers from first-run/empty setup**: If a bootstrap or `/api/auth/status` call fails due to a network error or 5xx proxy error, show a clear *"Server unreachable / Retry"* state — never fall back to a *"Create Admin / First-Run Setup"* screen.
 
 ---
 
@@ -58,6 +59,7 @@ Always evaluate every input flow against the **actual target hardware**:
   - For shared-screen auth/approvals, use inline PIN/approver modals so a reviewer can endorse right on the active screen without logging the current user out.
 - **Enforce Physical Touch Ergonomics**:
   - Minimum **`44px`** touch targets for primary buttons, PIN keys, nav controls, and action icons (never tiny `24px` delete targets next to check-off rows).
+  - On mobile/tablet data-entry flows, use smart virtual-keyboard hints (`inputmode="decimal"` / `"numeric"`), one-tap progression for multi-step questions, and quick timestamp/date editing instead of wrestling awkward native pickers.
   - Prevent accidental browser pull-to-refresh or cross-axis scroll hijacking (`overscroll-behavior: contain`, explicit `touch-action`).
   - Protect destructive actions from accidental taps during casual scrolling or check-offs (keep delete inside edit mode, contextual drawer, or undoable trash).
   - Support clean keyboard navigation and Screen Wake Lock / offline printable worksheets where hardware calls for it.
@@ -72,7 +74,7 @@ Always evaluate every input flow against the **actual target hardware**:
 
 1. **Multi-Device Concurrency**:
    - Whole-blob state saves (`POST /api/state`) will clobber concurrent edits across LAN devices (e.g., phone at the store vs. kitchen tablet).
-   - Use optimistic concurrency (`_updatedAt` / HTTP `409` conflict handling), dirty-key / dirty-slot merging (including nested `slotData` keys!), or item-level ID reconciliation with tombstones.
+   - Use optimistic concurrency (`_updatedAt` / HTTP `409` conflict handling), dirty-key / dirty-slot merging (including nested `slotData` keys!), 3-way merging against last-synced state (or user-visible conflict choice), or item-level ID reconciliation with tombstones.
    - Guard SQLite writes with an explicit lock (`DB_LOCK` / `STATE_LOCK`), keep CPU-intensive hashing (e.g., PBKDF2) **outside** the lock, and close connections deterministically (`try / finally: conn.close()` — never assume Python's `with sqlite3.connect(...)` closes the file descriptor).
 2. **Time-Based Resets, Archiving & Long-Term Growth**:
    - Ask early: *Should daily items (chores, checklists) auto-reset or archive at midnight? How is local timezone resolved? What happens to history/audit logs after a year?*
@@ -83,6 +85,7 @@ Always evaluate every input flow against the **actual target hardware**:
      - Always send `Cache-Control: no-store` on every `/api/*` response, and **explicitly exclude `/api/`** from Service Worker `CacheStorage`.
      - Account for graceful fallback if a background server process hasn't been restarted yet after an edit.
 4. **Self-Hosted Security Baseline**:
-   - Remember reverse proxies (Coolify/Traefik/Caddy/Nginx send `X-Forwarded-Host` and `X-Forwarded-Proto`) when checking CSRF `Origin` and `Secure` cookies.
+   - Remember reverse proxies (Coolify/Traefik/Caddy/Nginx send `X-Forwarded-Host` and `X-Forwarded-Proto`) when checking CSRF `Origin` and `Secure` cookies — and gate forwarded-header trust behind `TRUST_PROXY` or a loopback peer while explicitly rejecting `Origin: null`.
+   - Remember that browsers disable `window.crypto.subtle` on plain-HTTP LAN origins (`http://*.sslip.io`, LAN IPs) — client-side crypto must either require HTTPS or provide a verified pure-JS fallback.
    - Redact secret tokens (e.g., private `.ics` URLs) before sending state to clients, and preserve them if a client posts the redacted placeholder back.
    - Enforce strict CSP, rate-limit PIN/auth attempts persistently in SQLite, protect against SSRF/path-traversal/Zip-Slip, and document the LAN vs. public-internet security boundary clearly.

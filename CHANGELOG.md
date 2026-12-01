@@ -5,6 +5,14 @@ See [`evolution/UPDATING.md`](evolution/UPDATING.md) for how to propose and reco
 
 ---
 
+## [1.0.2] — 2026-11-30
+
+### Added & Refined
+- **`core/architecture.md`**: Added plain-HTTP LAN `window.crypto.subtle` secure-context guidance, CSP-safe `blob:` `window.open` (`noopener` returns `null`) & external helper-script pattern, `TRUST_PROXY` gating + `Origin: null` rejection + disabled directory listings, 3-way conflict merging on HTTP `409`, and Android PWA raster PNG icon requirement.
+- **`core/blind-spots.md`**: Added unreachable-server vs. first-run setup distinction (never fall back to "Create Admin" on 5xx/network errors), mobile input ergonomics (`inputmode`, one-tap progression, quick timestamp editing), 3-way conflict merging, and `TRUST_PROXY` / `crypto.subtle` LAN HTTP checks.
+
+---
+
 ## [1.0.1] — 2026-11-30
 
 ### Refined

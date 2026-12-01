@@ -49,7 +49,7 @@
 - **Integer Scaling for Fractional Scores**: Store fractional scales (like `0.0–4.0` half-steps) as integers (`level_x2` in `0..8`) in SQLite to prevent floating-point drift.
 
 ### 2.2 Multi-Device Concurrency
-- For shared-state apps, use lightweight polling paired with **optimistic concurrency** (`_updatedAt` checks returning HTTP `409` with the latest server state on mismatch) and **dirty-key / dirty-slot merging** (checking both top-level keys and per-instance `slotData` keys).
+- For shared-state apps, use lightweight polling paired with **optimistic concurrency** (`_updatedAt` checks returning HTTP `409` with the latest server state on mismatch) and **dirty-key / dirty-slot merging** (checking both top-level keys and per-instance `slotData` keys) or **3-way merging against last-synced state** (or a user-visible conflict choice) — never blindly retry a `409` with stale local state.
 - For offline-capable mobile companions, reconcile collections by **item `id`** with local tombstones rather than blind full-array overwrites.
 - Reject empty `{}` state-save payloads with HTTP `400` so a glitchy client can never wipe the database.
 
@@ -67,11 +67,13 @@
 
 - **Strict Content Security Policy (CSP)**:
   - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'`
-  - **Zero inline `<script>` tags and zero `onclick=` / `on*=` attributes anywhere.** Attach all handlers via `addEventListener` in ES modules. Printable `blob:` views must be script-free.
-- **Standard Security Headers**: Always emit `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy: strict-origin-when-cross-origin`.
+  - **Zero inline `<script>` tags and zero `onclick=` / `on*=` attributes anywhere.** Attach all handlers via `addEventListener` in ES modules. Printable `blob:` views inherit the opener's CSP and must be either script-free or load a versioned same-origin helper script. When opening a `blob:` tab, avoid `window.open(url, "_blank", "noopener,noreferrer")` (which always returns `null` by spec and triggers popup-blocked fallbacks); instead call `window.open(url, "_blank")`, check truthiness, set `win.opener = null`, and schedule `URL.revokeObjectURL(url)`.
+- **Standard Security Headers**: Always emit `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy: strict-origin-when-cross-origin`. Disable directory listings on static file servers.
 - **CSRF & Reverse Proxy Support**:
-  - Mutating requests (`POST`, `PUT`, `DELETE`) enforce same-origin `Origin` checks (when present) and `Content-Type: application/json` (`415` otherwise).
-  - Support `X-Forwarded-Host`, `X-Forwarded-Proto`, configured public origin env vars, and default port stripping (`:80`/`:443`) so deployments behind Traefik/Caddy/Coolify/Nginx work seamlessly.
+  - Mutating requests (`POST`, `PUT`, `DELETE`) enforce same-origin `Origin` checks (when present, explicitly rejecting `Origin: null`) and `Content-Type: application/json` (`415` otherwise).
+  - Support `X-Forwarded-Host`, `X-Forwarded-Proto`, configured public origin env vars, and default port stripping (`:80`/`:443`) so deployments behind Traefik/Caddy/Coolify/Nginx work seamlessly — but only trust forwarded headers when explicitly behind a trusted reverse proxy (e.g., `TRUST_PROXY=1` or loopback peer).
+- **Client-Side Web Crypto on Plain LAN HTTP**:
+  - Browsers disable `window.crypto.subtle` outside secure contexts (`https://`, `localhost`), while `crypto.getRandomValues` remains available. Apps using client-side cryptography on plain-HTTP LAN deployments must either require HTTPS or ship a NIST-verified pure-JS fallback sharing the exact same wire format and AAD.
 - **Auth & Rate Limiting**:
   - Hash PINs/passwords with PBKDF2-HMAC-SHA256 (`>= 120,000` iterations) + per-user random salt, using `hmac.compare_digest`.
   - Session cookies: `HttpOnly; SameSite=Lax; Path=/` (and `Secure` automatically when HTTPS/`X-Forwarded-Proto: https` or explicitly configured).
@@ -93,6 +95,7 @@
 - **Static Asset Cache-Busting Parity**:
   - When using manual integer asset versions (`?v=N` / `ASSET_VERSION` / `CACHE_NAME`), increment them consistently across **every** entry point (`index.html`, companion HTML pages, `sw.js`, theme boot/engine loaders, and relative ES imports).
   - Explicitly exclude `/api/` from Service Worker `CacheStorage`.
+- **PWA Installability**: Include raster PNG icons (e.g., `192×192` and `512×512`) in `manifest.json` — Android Chrome will not treat SVG-only manifests as installable.
 - **Cross-Platform & Container Hygiene**:
   - Avoid POSIX-only format flags (e.g., use `strftime("%I:%M %p").lstrip("0")` instead of `%-I`).
   - Register a graceful `SIGTERM` handler in Python servers so Docker PID 1 stops cleanly without waiting 10 seconds for `SIGKILL`.
