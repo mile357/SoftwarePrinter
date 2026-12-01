@@ -49,7 +49,7 @@
 - **Integer Scaling for Fractional Scores**: Store fractional scales (like `0.0–4.0` half-steps) as integers (`level_x2` in `0..8`) in SQLite to prevent floating-point drift.
 
 ### 2.2 Multi-Device Concurrency
-- For shared-state apps, use lightweight polling paired with **optimistic concurrency** (`_updatedAt` checks returning HTTP `409` with the latest server state on mismatch) and **dirty-key / dirty-slot merging** (checking both top-level keys and per-instance `slotData` keys) or **3-way merging against last-synced state** (or a user-visible conflict choice) — never blindly retry a `409` with stale local state.
+- For shared-state apps, use lightweight polling paired with **optimistic concurrency** (`_updatedAt` checks returning HTTP `409` with the latest server state on mismatch) and **dirty-key / dirty-slot merging** (checking both top-level keys and per-instance `slotData` keys) or **3-way merging against last-synced state** (or a user-visible conflict choice) — never blindly retry a `409` with stale local state. Pause background polls while the user has active input focus or unsaved drafts, and trigger immediate re-sync on `visibilitychange`, `pageshow`, and `online` so waking PWAs never display stale state.
 - For offline-capable mobile companions, reconcile collections by **item `id`** with local tombstones rather than blind full-array overwrites.
 - Reject empty `{}` state-save payloads with HTTP `400` so a glitchy client can never wipe the database.
 
@@ -83,7 +83,7 @@
   - Escape all user-rendered HTML (`escapeHtml()`) and validate/sanitize hex colors, URLs (`https://` only where external links are stored — never `javascript:`), and SVG uploads.
   - Enforce `os.path.realpath` containment against path traversal and Zip-Slip on archive extraction.
   - Enforce anti-SSRF + DNS-rebinding protection (validate resolved IPs and connected socket peer IPs against private/loopback/link-local/CGNAT ranges, with explicit opt-in env flag like `ALLOW_LAN_ICS=1` for self-hosted LAN feeds).
-  - **Secret Redaction**: Mask private tokens/URLs before sending state to clients, and restore the stored secret if a client posts back the masked placeholder.
+  - **Secret Redaction**: Mask private tokens/URLs before sending state to clients, restore the stored secret if a client posts back the masked placeholder, and scrub URLs/tokens from server error logs and client error messages.
 - **Honest Security Posture Documentation**:
   - Clearly document when an app is designed for a trusted LAN (e.g., Name + 4-digit PIN) vs. public internet, and recommend Tailscale/WireGuard or an auth proxy (Cloudflare Access, Authelia, Caddy) for remote access.
 
@@ -91,7 +91,7 @@
 
 ## 4. Caching, Routing & Runtime Hygiene
 
-- **API Responses**: Every `/api/*` response MUST include `Cache-Control: no-store`. Normalize trailing slashes on `/api/*` routes.
+- **API Responses**: Every `/api/*` response MUST include `Cache-Control: no-store`, and client live-state polls should pass `fetch(..., { cache: "no-store" })`. Normalize trailing slashes on `/api/*` routes.
 - **Static Asset Cache-Busting Parity**:
   - When using manual integer asset versions (`?v=N` / `ASSET_VERSION` / `CACHE_NAME`), increment them consistently across **every** entry point (`index.html`, companion HTML pages, `sw.js`, theme boot/engine loaders, and relative ES imports).
   - Explicitly exclude `/api/` from Service Worker `CacheStorage`.

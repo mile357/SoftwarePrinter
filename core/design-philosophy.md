@@ -113,7 +113,7 @@ Always design explicitly for the physical devices in use:
 - **Wall-Mounted Touchscreens / Tablets**:
   - Glanceable typography legible from across a room.
   - Generous hit targets (`>= 44px` for primary controls, PIN keys, nav buttons; `>= 34px` minimum for secondary touch icons).
-  - Accidental-tap protection (lock layout/delete behind drawers or wireframe mode; add `overscroll-behavior: contain` and explicit `touch-action`).
+  - Accidental-tap protection (lock layout/delete behind drawers or wireframe mode; use `overscroll-behavior-y: contain` and `touch-action: pan-x pan-y` on nested scroll containers — avoid single-axis `pan-y` inside horizontal scrollers, which blocks tablet swiping).
   - Ambient polish where helpful (e.g., Screen Wake Lock, gentle idle attract mode after inactivity).
 - **Shared-Screen Workflows**:
   - Support inline PIN/approver modals so a reviewer/guide can sign off directly on the active device without logging the current user out.

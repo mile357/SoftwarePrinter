@@ -5,6 +5,14 @@ See [`evolution/UPDATING.md`](evolution/UPDATING.md) for how to propose and reco
 
 ---
 
+## [1.0.3] — 2026-11-30
+
+### Refined
+- **`core/design-philosophy.md` & `core/blind-spots.md`**: Clarified nested touchscreen scroll containment (`overscroll-behavior-y: contain` + `touch-action: pan-x pan-y`) to avoid single-axis `pan-y` blocking horizontal tablet swiping.
+- **`core/architecture.md` & `core/blind-spots.md`**: Added client-side `fetch(..., { cache: "no-store" })`, polling guards for active inputs/unsaved drafts, and PWA wake re-sync (`visibilitychange` / `pageshow` / `online`), plus URL/token scrubbing in error logs and client error messages.
+
+---
+
 ## [1.0.2] — 2026-11-30
 
 ### Added & Refined

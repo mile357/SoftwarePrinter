@@ -60,7 +60,7 @@ Always evaluate every input flow against the **actual target hardware**:
 - **Enforce Physical Touch Ergonomics**:
   - Minimum **`44px`** touch targets for primary buttons, PIN keys, nav controls, and action icons (never tiny `24px` delete targets next to check-off rows).
   - On mobile/tablet data-entry flows, use smart virtual-keyboard hints (`inputmode="decimal"` / `"numeric"`), one-tap progression for multi-step questions, and quick timestamp/date editing instead of wrestling awkward native pickers.
-  - Prevent accidental browser pull-to-refresh or cross-axis scroll hijacking (`overscroll-behavior: contain`, explicit `touch-action`).
+  - Prevent accidental browser pull-to-refresh without breaking horizontal tablet swiping: use `overscroll-behavior-y: contain` and `touch-action: pan-x pan-y` on nested scroll containers (avoid single-axis `touch-action: pan-y` inside horizontal viewports).
   - Protect destructive actions from accidental taps during casual scrolling or check-offs (keep delete inside edit mode, contextual drawer, or undoable trash).
   - Support clean keyboard navigation and Screen Wake Lock / offline printable worksheets where hardware calls for it.
 
@@ -74,7 +74,7 @@ Always evaluate every input flow against the **actual target hardware**:
 
 1. **Multi-Device Concurrency**:
    - Whole-blob state saves (`POST /api/state`) will clobber concurrent edits across LAN devices (e.g., phone at the store vs. kitchen tablet).
-   - Use optimistic concurrency (`_updatedAt` / HTTP `409` conflict handling), dirty-key / dirty-slot merging (including nested `slotData` keys!), 3-way merging against last-synced state (or user-visible conflict choice), or item-level ID reconciliation with tombstones.
+   - Use optimistic concurrency (`_updatedAt` / HTTP `409` conflict handling), dirty-key / dirty-slot merging (including nested `slotData` keys!), 3-way merging against last-synced state (or user-visible conflict choice), or item-level ID reconciliation with tombstones. Pause background polls while the user has active input focus or unsaved drafts, and re-sync on `visibilitychange`, `pageshow`, and `online` (especially for waking PWAs).
    - Guard SQLite writes with an explicit lock (`DB_LOCK` / `STATE_LOCK`), keep CPU-intensive hashing (e.g., PBKDF2) **outside** the lock, and close connections deterministically (`try / finally: conn.close()` — never assume Python's `with sqlite3.connect(...)` closes the file descriptor).
 2. **Time-Based Resets, Archiving & Long-Term Growth**:
    - Ask early: *Should daily items (chores, checklists) auto-reset or archive at midnight? How is local timezone resolved? What happens to history/audit logs after a year?*
@@ -82,10 +82,10 @@ Always evaluate every input flow against the **actual target hardware**:
 3. **Browser, ES Module & Service Worker Caching**:
    - ES modules and PWAs cache aggressively. Never ship CSS/JS changes without consistent cache-busting:
      - Bump `?v=N` / `ASSET_VERSION` / `CACHE_NAME` across **every** entry point (`index.html`, companion pages, `sw.js`, dynamic loaders, and relative ES imports). Verify with grep or an automated test that no file drifted.
-     - Always send `Cache-Control: no-store` on every `/api/*` response, and **explicitly exclude `/api/`** from Service Worker `CacheStorage`.
+     - Always send `Cache-Control: no-store` on every `/api/*` response, pair live-state polls with client `fetch(..., { cache: "no-store" })`, and **explicitly exclude `/api/`** from Service Worker `CacheStorage`.
      - Account for graceful fallback if a background server process hasn't been restarted yet after an edit.
 4. **Self-Hosted Security Baseline**:
    - Remember reverse proxies (Coolify/Traefik/Caddy/Nginx send `X-Forwarded-Host` and `X-Forwarded-Proto`) when checking CSRF `Origin` and `Secure` cookies — and gate forwarded-header trust behind `TRUST_PROXY` or a loopback peer while explicitly rejecting `Origin: null`.
    - Remember that browsers disable `window.crypto.subtle` on plain-HTTP LAN origins (`http://*.sslip.io`, LAN IPs) — client-side crypto must either require HTTPS or provide a verified pure-JS fallback.
-   - Redact secret tokens (e.g., private `.ics` URLs) before sending state to clients, and preserve them if a client posts the redacted placeholder back.
+   - Redact secret tokens (e.g., private `.ics` URLs) before sending state to clients, preserve them if a client posts the redacted placeholder back, and scrub URLs/tokens from server error logs and client error messages.
    - Enforce strict CSP, rate-limit PIN/auth attempts persistently in SQLite, protect against SSRF/path-traversal/Zip-Slip, and document the LAN vs. public-internet security boundary clearly.
