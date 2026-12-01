@@ -5,6 +5,21 @@ See [`evolution/UPDATING.md`](evolution/UPDATING.md) for how to propose and reco
 
 ---
 
+## [1.1.0] — 2026-11-30
+
+### Added
+- **`playbooks/`**: Extracted stack- and platform-specific implementation runbooks ([`python-sqlite-docker.md`](playbooks/python-sqlite-docker.md), [`self-hosted-web-pwa.md`](playbooks/self-hosted-web-pwa.md), [`touchscreen-kiosk.md`](playbooks/touchscreen-kiosk.md)) loaded on demand via [`PRINTER.md`](PRINTER.md) so non-web or non-Python projects don't suffer instruction salience dilution.
+- **`AGENTS.md`**: Added root auto-discovery shim pointing coding agents directly to [`PRINTER.md`](PRINTER.md).
+- **`templates/audit_baseline.py`**: Added zero-dependency mechanical auditor checking strict CSP (`<script>`/`on*=`), raw `sqlite3.connect()` FD leaks, `?v=N` / `ASSET_VERSION` / `CACHE_NAME` drift, and `window.open(..., "noopener")` `blob:` traps.
+- **`core/panels.md`**: Added the **Fresh-Context Adversarial Review Rule** (delegate panels/audits to fresh read-only contexts when supported to eliminate self-confirmation bias) and the **Anti-Sycophancy Panel Output Contract**.
+- **`core/collaboration.md`**: Added the **Co-Architect Output Contract** and **Long-Session & Context-Compaction Hygiene**.
+
+### Refined
+- **Single Source of Truth Deduplication**: Converted [`core/blind-spots.md`](core/blind-spots.md) into crisp trigger checklists linking to canonical specs in `core/*.md` and `playbooks/*.md`; tightened [`core/architecture.md`](core/architecture.md) and [`PRINTER.md`](PRINTER.md) into `IF / THEN` and `Avoid → Prefer` patterns.
+- **Templates & Governance**: Synced [`templates/CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md) (`TRUST_PROXY`, `Origin: null`, `fetch(..., { cache: "no-store" })`), [`templates/PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md), [`evolution/UPDATING.md`](evolution/UPDATING.md) (`core/` vs. `playbooks/` placement rule), and [`README.md`](README.md).
+
+---
+
 ## [1.0.3] — 2026-11-30
 
 ### Refined

@@ -1,6 +1,6 @@
 # AGENTS.md — <Project Name>
 
-> **Global Operating System**: This project follows **[SoftwarePrinter](https://github.com/mile357/SoftwarePrinter)** (read `PRINTER.md` first, then load `core/collaboration.md`, `core/blind-spots.md`, and task-relevant playbooks in `core/`).
+> **Global Operating System**: This project follows **[SoftwarePrinter](https://github.com/mile357/SoftwarePrinter)** (read `PRINTER.md` first, then load `core/collaboration.md`, `core/blind-spots.md`, and task-relevant `core/*.md` / `playbooks/*.md` files).
 >
 > This file contains **only project-specific rules, paths, and verification gates** that extend or specialize SoftwarePrinter.
 
@@ -32,6 +32,9 @@ Before finishing any change, run:
 ```bash
 # Automated test suite
 python3 -m unittest discover -s tests -v
+
+# Baseline mechanical audit (copied from SoftwarePrinter templates/audit_baseline.py)
+# python3 scripts/audit_baseline.py .
 
 # Additional project-specific validators (if any)
 # python3 scripts/validate_...

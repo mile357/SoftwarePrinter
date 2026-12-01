@@ -11,9 +11,9 @@
 - **Database**: SQLite in WAL mode (`PRAGMA synchronous=NORMAL`), path configurable via `<PROJECT>_DB_PATH`. Guard writes with `DB_LOCK = threading.RLock()`. Close connections deterministically via `@contextlib.contextmanager`. Keep crypto hashing outside locks.
 - **Frontend**: Native ES modules (`type="module"`), vanilla CSS & SVG, zero bundler.
 - **Security & Caching**:
-  - Strict CSP (`default-src 'self'; script-src 'self'; ...`) — zero inline `<script>` or `on*=` attributes.
-  - Same-origin `Origin` checks (with reverse-proxy `X-Forwarded-Host` / `X-Forwarded-Proto` support) and `Content-Type: application/json` on mutations.
-  - `Cache-Control: no-store` on all `/api/*` responses.
+  - Strict CSP (`default-src 'self'; script-src 'self'; ...`) — zero inline `<script>` or `on*=` attributes; disable static directory listings.
+  - Same-origin `Origin` checks on mutations (explicitly rejecting `Origin: null`, trusting `X-Forwarded-Host` / `X-Forwarded-Proto` only when `TRUST_PROXY=1` or loopback peer) and `Content-Type: application/json` (`415` otherwise).
+  - `Cache-Control: no-store` on all `/api/*` responses paired with client `fetch(..., { cache: "no-store" })` on live-state polls.
   - Static asset version parity: `?v=1` matching `ASSET_VERSION = "1"`.
 - **Target Form Factors**: <Desktop / Tablet / Wall Touchscreen (`>= 44px` touch targets) / Mobile Companion / Printable Offline Views>.
 

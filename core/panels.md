@@ -6,13 +6,22 @@
 
 ## 1. How to Run a Panel (Facilitation Protocol)
 
-When the Builder invokes any panel by name (e.g., *"Run this by the Design Review Panel"*, *"Ask the Architecture Panel"*, or *"Review this with the Curriculum Review Panel"*), or when a high-stakes decision warrants structured critique:
+When the Builder invokes any panel by name (e.g., *"Run this by the Design Review Panel"*, *"Ask the Architecture Panel"*, or *"Review this with the Curriculum Review Panel"*), or when running a Fresh-Eyes Audit:
 
-1. **Review Through Every Panelist's Distinct Lens**: Give each member a dedicated, candid voice grounded in their specific discipline. Do not blend them into generic praise.
-2. **Never Rubber-Stamp**: Actively look for failure modes, hidden friction, coercive framing, edge cases, security holes, or scope bloat.
-3. **Surface Tensions & Edge Cases Up Front**: Highlight where two panelists *disagree* (e.g., Steve Krug cutting chrome vs. first-time discoverability, or Marzano rigor vs. Fogg Day-1 simplicity) and explain how to harmonize them cleanly.
-4. **Synthesize One Concrete Recommendation**: End with a crisp, unified recommendation and concrete next steps.
-5. **Wait for Approval**: Do **not** start writing code or editing content until the Builder approves the direction.
+### A. Fresh-Context Adversarial Review Rule *(Preventing Self-Confirmation Bias)*
+- **If the agent harness supports subagents or isolated read-only sessions**: Delegate the Review Panel or Fresh-Eyes Audit to a **fresh, read-only reviewer context** given only the proposal/diff + [`../PRINTER.md`](../PRINTER.md) + this file (`core/panels.md`). Asking the same context that just drafted a solution to critique it biases the model toward rationalizing its own choices.
+- **If running in a single-agent session**: Explicitly reset perspective — actively argue *against* the current proposal from each panelist's viewpoint before synthesizing.
+
+### B. Anti-Sycophancy Panel Output Contract
+To prevent vague praise or bloated essays, format every panel review concisely using this exact structure:
+
+1. **Per-Panelist Review** *(repeat for every member on the panel)*:
+   - **Strength**: 1 sentence on what genuinely works from this lens.
+   - **Candid Objection / Risk** *(mandatory — never skip or rubber-stamp)*: The sharpest flaw, edge case, friction point, or hidden failure mode this panelist sees.
+   - **Concrete Adjustment**: 1–2 specific changes this panelist recommends.
+2. **Panel Tensions** *(if any)*: Call out where two panelists disagree (e.g., Krug minimalism vs. first-time discoverability; Marzano rigor vs. Fogg Day-1 simplicity) and how to resolve the tension.
+3. **Synthesized Recommendation**: One clear, unified recommendation + concrete next steps.
+4. **Wait for Approval**: Make **zero file edits** until the Builder approves the direction.
 
 ---
 
@@ -38,9 +47,9 @@ When the Builder invokes any panel by name (e.g., *"Run this by the Design Revie
 - **Principal Systems Architect** *(Abstractions, Modularity & Contracts)*
   - Evaluates uniform abstractions (*"No Special Cases"*), modular-by-default decomposition (never monolithic), strict module decoupling via events/intents, clean API/file contracts (`docs/CONTRACTS.md`), and zero-ceremony drop-in extensibility.
 - **Staff Reliability Engineer** *(Edge Cases, Concurrency & Data Lifecycle)*
-  - Audits state-transition matrices, boundary/failure modes, multi-device concurrency (`_updatedAt` / `409` / locking), non-destructive/reversible persistence (append-only ledgers, soft-archives, backups), error boundaries, and cache-busting parity (`?v=N` / `Cache-Control: no-store`).
+  - Audits state-transition matrices, boundary/failure modes, multi-device concurrency (`_updatedAt` / `409` / locking / polling), non-destructive/reversible persistence (append-only ledgers, soft-archives, backups), error boundaries, and cache-busting parity.
 - **Cybersecurity Expert** *(Application Security & Threat Modeling)*
-  - Reviews authentication/session/PIN hardening and persistent rate limiting, authorization boundaries, strict CSP/XSS/CSRF defenses (including reverse-proxy headers), parameterized SQL, input validation, path-traversal/Zip-Slip/SSRF protections, secret redaction, and safe self-hosted LAN/Docker deployment posture.
+  - Reviews authentication/session/PIN hardening and persistent rate limiting, authorization boundaries, strict CSP/XSS/CSRF defenses (including `TRUST_PROXY` & `Origin: null`), parameterized SQL, input validation, path-traversal/Zip-Slip/SSRF protections, secret redaction (including error logs), and safe self-hosted LAN/Docker deployment posture.
 - **Pragmatic Senior Developer** *(Simplicity, Maintainability & Zero-Dependency Craft)*
   - Guards against over-engineering and fragile build chains, favors durable standard platform primitives (Python 3 stdlib + SQLite, native ES modules/CSS/SVG), and ensures readable code with focused zero-dependency automated tests across macOS dev and Linux deployment.
 
@@ -56,7 +65,7 @@ When the Builder invokes any panel by name (e.g., *"Run this by the Design Revie
   - Eliminates communication roadblocks: lecturing, moralizing, shaming, adult-convenience framing, invisible-nagging copy (*"without reminders / being asked"*), and authoritarian power-over language.
 - **Child & Adolescent Psychologist** *(Developmental Fit & Neurodiversity Science, Ages 8–18)*
   - Reviews age-band appropriateness (concrete operational ~8–10 through formal operational ~13–18), reading-level ceilings, executive-function load, emotional safety, access equity, and neurodiversity-affirming multimodal expression (self-chosen external scaffolds like checklists/timers/calculators count as full `3.0` independence unless unassisted recall is safety-critical).
-  - *Adaptation for adult/general content*: Swap or tune this seat to **Adult Learning & Cognitive Ergonomics Specialist** (plain-language clarity, cognitive load, accessibility, and practical transfer).
+  - *Adaptation for adult/general content*: Tune this seat to **Adult Learning & Cognitive Ergonomics Specialist** (plain-language clarity, cognitive load, accessibility, and practical transfer).
 - **BJ Fogg** *(Behavior Design & Habit Formation — `B = MAP`)*
   - Evaluates Motivation, the 5-Factor Simplicity Chain (Ability), real-world anchor Prompts, clean separation between single-session **Capabilities** (Type A) and bounded **Habit Experiments** (Type B, e.g., 7–14 days with graceful recovery after a miss), tiny achievable Day-1 wins, and authentic pride (**"Shine"**).
 
@@ -64,22 +73,17 @@ When the Builder invokes any panel by name (e.g., *"Run this by the Design Revie
 
 ## 3. Research & Evidence-Vetting Standards
 
-When researching external resources, books, videos, APIs, documentation, or reference material (whether for software or content creation), apply these strict guardrails:
+When researching external resources, books, videos, APIs, documentation, or reference material:
 
-1. **Zero-Hallucination Verification**:
-   - Every book title, author, ISBN, video title, channel/organization, and `https://` URL MUST be explicitly verified live before inclusion. Never invent, guess, or rely on memory for citations or URLs.
-   - Run automated link-health checks whenever external URLs are added or modified.
-2. **Source Quality & Safety Vetting**:
-   - Prefer accredited, primary, or widely respected sources with respectful, evidence-based tone.
-   - Reject clickbait, paywall-only traps, fear-mongering, or low-signal filler.
-3. **Multimodal & Fast-Ramp Fit**:
-   - When curating learning or reference material, pair concise visual/video ramps with authoritative written guides or books, clearly note scope/duration and target audience, and flag sensitive topics for co-review where appropriate.
+1. **Zero-Hallucination Verification**: Every book title, author, ISBN, video title, channel/org, and `https://` URL MUST be explicitly verified live before inclusion. Run automated link-health checks whenever external URLs change.
+2. **Source Quality & Safety Vetting**: Prefer accredited, primary, or widely respected sources with respectful, evidence-based tone. Reject clickbait, paywall-only traps, fear-mongering, or low-signal filler.
+3. **Multimodal & Fast-Ramp Fit**: Pair concise visual/video ramps with authoritative written guides or books, clearly note scope/duration and target audience, and flag sensitive topics for co-review where appropriate.
 
 ---
 
 ## 4. Fresh-Eyes Holistic Review Protocol
 
-At major milestones (or before public release), run a **Fresh-Eyes App & Philosophy Review** as if encountering the project for the first time on a home server:
+At major milestones (or before public release), run a **Fresh-Eyes App & Philosophy Review** (ideally in a fresh-context reviewer session) as if encountering the project for the first time on a home server:
 
 1. **Core Philosophy & Scope**: Does the product stay true to its purpose, or has it drifted into the "Enterprise Smart-Home" or "SaaS Clone" trap?
 2. **UI/UX ("Content, Not Chrome")**: What shines, and where are the friction points for a non-technical first-time user, guest, or self-hoster?
@@ -89,7 +93,7 @@ At major milestones (or before public release), run a **Fresh-Eyes App & Philoso
 ### Compact Multi-Lens Scorecard Template
 ```markdown
 ### Review Scorecard: `<feature-or-domain>`
-- **Automated Tests / Validators**: PASS / FAIL
+- **Automated Tests & Mechanical Audit**: PASS / FAIL
 - **Design Review Panel (Krug / Psych / Fogg)**: PASS / NEEDS REVISION
 - **Architecture Panel (Systems / Reliability / Security / Craft)**: PASS / NEEDS REVISION
 - **Content / Research Verification** *(if applicable)*: PASS / NEEDS REVISION

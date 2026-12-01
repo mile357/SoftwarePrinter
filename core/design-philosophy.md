@@ -110,16 +110,10 @@ Choose the visual system strategy deliberately based on the **purpose of the pro
 
 Always design explicitly for the physical devices in use:
 
-- **Wall-Mounted Touchscreens / Tablets**:
-  - Glanceable typography legible from across a room.
-  - Generous hit targets (`>= 44px` for primary controls, PIN keys, nav buttons; `>= 34px` minimum for secondary touch icons).
-  - Accidental-tap protection (lock layout/delete behind drawers or wireframe mode; use `overscroll-behavior-y: contain` and `touch-action: pan-x pan-y` on nested scroll containers — avoid single-axis `pan-y` inside horizontal scrollers, which blocks tablet swiping).
-  - Ambient polish where helpful (e.g., Screen Wake Lock, gentle idle attract mode after inactivity).
-- **Shared-Screen Workflows**:
-  - Support inline PIN/approver modals so a reviewer/guide can sign off directly on the active device without logging the current user out.
-- **Phone Companions & Offline Reality**:
-  - Pair kiosk/desktop tools with QR-linked mobile companion views for tasks that belong in your pocket (e.g., grocery store checklist with offline copy, pasting long URLs from phone clipboard).
-  - Where users go off-grid (workshops, camping, travel), provide clean, CSP-safe **printable worksheets** rather than over-engineering complex offline sync queues.
+- **Wall-Mounted Touchscreens & Tablets**: Glanceable typography, `>= 44px` primary hit targets, accidental-tap protection, swipe-safe scroll containment, and Screen Wake Lock / ambient polish.
+- **Shared-Screen Workflows**: Inline PIN/approver modals so reviewers can endorse directly on the active screen without logging the current user out.
+- **Phone Companions & Offline Reality**: QR-linked mobile companion views for pocket tasks / long URL pasting, and clean CSP-safe printable worksheets for off-grid use.
+- *Full touch/kiosk/mobile implementation spec*: [`../playbooks/touchscreen-kiosk.md`](../playbooks/touchscreen-kiosk.md).
 
 ---
 

@@ -22,8 +22,10 @@ Before proposing an edit to SoftwarePrinter, run this 2-question filter:
 
 | Question | If YES → | If NO → |
 | :--- | :--- | :--- |
-| Does this apply to **at least 2 different kinds of projects** the Builder might create? | Candidate for **SoftwarePrinter** (`core/*.md`). | Keep in the **active project's** `AGENTS.md`, `docs/CONTRACTS.md`, or `docs/solutions/`. |
-| Does this express a **durable principle, mechanical test, panel lens, or universal guardrail** (rather than a specific schema/file path)? | Promote to **SoftwarePrinter** using generic, reusable wording. | Keep project-specific details local; only extract the abstract lesson if valuable. |
+| Does this apply to **at least 2 different kinds of projects** the Builder might create? | Candidate for **SoftwarePrinter**. | Keep in the **active project's** `AGENTS.md`, `docs/CONTRACTS.md`, or `docs/solutions/`. |
+| Is it a **universal principle, collaboration rule, panel lens, or cross-stack blind spot**? | Place in **`core/*.md`** (keep concise; link out for stack details). | Place in a **stack/platform runbook under `playbooks/*.md`** so unrelated projects don't burn attention budget on it. |
+
+**Single Source of Truth Rule**: Never duplicate the full implementation spec of a rule in both `core/blind-spots.md` and `core/architecture.md` or `playbooks/*.md`. Put the detailed rule in one canonical place and add only a 1-line trigger pointer in `core/blind-spots.md`.
 
 ---
 

@@ -68,15 +68,17 @@ Every file uses generic roles (**Builder** and **Agent**) with zero personal nam
 
 | Path | What It Covers |
 | :--- | :--- |
-| **[`PRINTER.md`](PRINTER.md)** | Canonical LLM entry point: boot sequence, routing table, golden rules, verification gate. |
-| **[`core/collaboration.md`](core/collaboration.md)** | Builder vs. Agent ownership, Co-Architect First workflow, Compound Engineering loop, review triage, Git discipline. |
-| **[`core/blind-spots.md`](core/blind-spots.md)** | Proactive checklists for boundary matrices, discoverability, hardware ergonomics, and concurrency/caching. |
+| **[`PRINTER.md`](PRINTER.md)** | Canonical LLM entry point: boot sequence, routing table, `IF / THEN` defaults, verification gate. |
+| **[`AGENTS.md`](AGENTS.md)** | Auto-discovery shim for coding agents that automatically load `AGENTS.md`. |
+| **[`core/collaboration.md`](core/collaboration.md)** | Builder vs. Agent ownership, Co-Architect Output Contract, Compound Engineering loop, long-session compaction hygiene, Git discipline. |
+| **[`core/blind-spots.md`](core/blind-spots.md)** | Trigger checklists for boundary matrices, discoverability, hardware ergonomics, and concurrency/caching. |
 | **[`core/design-philosophy.md`](core/design-philosophy.md)** | Steve Krug UX spine, Content Not Chrome, Direct Manipulation tests, spatial stability, progressive disclosure, visual systems, copy. |
-| **[`core/architecture.md`](core/architecture.md)** | Modular-by-default, uniform abstractions, drop-in contracts, zero-dependency craft, SQLite/security/caching invariants, 3-tier deployment. |
-| **[`core/panels.md`](core/panels.md)** | Named Advisory Review Panels (Design, Architecture, Content & Curriculum), zero-hallucination research vetting, Fresh-Eyes Audits. |
-| **[`evolution/UPDATING.md`](evolution/UPDATING.md)** | Self-improvement governance: when and how to promote lessons, resolve conflicts, and prune bloat. |
+| **[`core/architecture.md`](core/architecture.md)** | Universal principles: modular-by-default, uniform abstractions, drop-in contracts, zero-dependency craft, reversible persistence, testing. |
+| **[`core/panels.md`](core/panels.md)** | Named Advisory Review Panels (Design, Architecture, Content & Curriculum), Fresh-Context Adversarial Review, Anti-Sycophancy Output Contract, Fresh-Eyes Audits. |
+| **[`playbooks/`](playbooks/)** | Stack & platform runbooks loaded only when relevant: [`python-sqlite-docker.md`](playbooks/python-sqlite-docker.md), [`self-hosted-web-pwa.md`](playbooks/self-hosted-web-pwa.md), [`touchscreen-kiosk.md`](playbooks/touchscreen-kiosk.md). |
+| **[`evolution/UPDATING.md`](evolution/UPDATING.md)** | Self-improvement governance: when and how to promote lessons to `core/` vs. `playbooks/`, resolve conflicts, and prevent bloat. |
 | **[`evolution/DESIGN_EVOLUTION.md`](evolution/DESIGN_EVOLUTION.md)** | Real before/after case studies showing how these preferences evolved in practice. |
-| **[`templates/`](templates/)** | Drop-in starters: [`PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md), [`CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md), [`SOLUTION_NOTE.md`](templates/SOLUTION_NOTE.md). |
+| **[`templates/`](templates/)** | Drop-in starters: [`PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md), [`CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md), [`SOLUTION_NOTE.md`](templates/SOLUTION_NOTE.md), [`audit_baseline.py`](templates/audit_baseline.py). |
 | **[`CHANGELOG.md`](CHANGELOG.md)** | Versioned history of system updates. |
 
 ---
