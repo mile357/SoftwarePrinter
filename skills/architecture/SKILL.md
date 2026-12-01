@@ -5,20 +5,16 @@ description: "Apply SoftwarePrinter system architecture, modular contracts, read
 
 # Architecture Skill
 
-Use this workflow when designing or modifying backend/frontend modules, schemas, REST/CLI contracts, persistence, caching, security, or deployment setup.
+> **Mandatory Load Gate**: Do **not** design or edit architecture from this shim alone. Read the canonical spec(s) below before acting.
 
-## Procedure
+## 1. Load Canonical Specs
+- **Project truth first**: Active project's `docs/CONTRACTS.md`, `docs/solutions/INDEX.md`, and `docs/ACTIVE_PLAN.md` (if present).
+- **Always read**: [`../../core/architecture.md`](../../core/architecture.md)
+- **Load matching stack playbooks only**:
+  - Python stdlib / SQLite / Docker → [`../../playbooks/python-sqlite-docker.md`](../../playbooks/python-sqlite-docker.md)
+  - Self-hosted web / REST / PWA / LAN HTTP / proxy → [`../../playbooks/self-hosted-web-pwa.md`](../../playbooks/self-hosted-web-pwa.md)
 
-1. **Check Project Contracts & Memory First**: Read the active project's `docs/CONTRACTS.md` and `docs/solutions/INDEX.md` (or `docs/solutions/README.md`) before proposing or writing code.
-2. **Load Canonical References**:
-   - Always read [`../../core/architecture.md`](../../core/architecture.md).
-   - Load only matching stack runbooks:
-     - Python stdlib / SQLite / Docker / home-server → [`../../playbooks/python-sqlite-docker.md`](../../playbooks/python-sqlite-docker.md)
-     - Self-hosted web / REST API / PWA / Service Worker / LAN HTTP / proxy → [`../../playbooks/self-hosted-web-pwa.md`](../../playbooks/self-hosted-web-pwa.md)
-3. **Co-Architect & Readiness Gate**:
-   - If the request is an architectural question (*"Should we do A or B?"*), make **zero edits** and output Options & Trade-Offs, Blind-Spot Risks, one Concrete Recommendation, and a Go-Ahead Prompt ([`../../core/collaboration.md`](../../core/collaboration.md)).
-   - Before executing a large vertical slice or schema migration, emit a 2–3 line Readiness Gate (`Proceed` / `Proceed with condition` / `Pause for [specific missing input]`), separating verified facts from assumptions.
-4. **Design Invariants**:
-   - Modular by default (small cohesive files), uniform abstractions (*"No Special Cases"*), event/intent decoupling with error boundaries, reversible/append-only persistence, and zero-dependency resilience.
-   - Update `docs/CONTRACTS.md` in the same change whenever schemas, endpoints, or module exports change.
-5. **Verify**: Run automated tests and `python3 scripts/audit_baseline.py .` (if present) before reporting done.
+## 2. Execution & Verification Gates
+1. Open-ended architectural question → make **zero edits** and follow Co-Architect output ([`../../core/collaboration.md`](../../core/collaboration.md)).
+2. Large slice or schema migration → emit a brief Readiness Gate first; for multi-session work, use `docs/ACTIVE_PLAN.md`.
+3. Update `docs/CONTRACTS.md` in the same change and run automated tests + `python3 scripts/audit_baseline.py .` (if present).

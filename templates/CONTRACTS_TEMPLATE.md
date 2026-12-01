@@ -45,3 +45,9 @@ All endpoints return JSON with `Cache-Control: no-store`. Errors return `{"error
 ## 5. Frontend Module Boundaries
 
 <Document exported APIs for major frontend modules so no module reaches into another's internals.>
+
+---
+
+## 6. Key Architectural Decisions
+
+<Concise record of lasting "why" decisions distilled from completed phases (date, decision, rationale, rejected alternative) so future sessions don't re-litigate settled architecture.>

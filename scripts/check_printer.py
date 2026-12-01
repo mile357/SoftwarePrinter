@@ -7,8 +7,9 @@ Run from the SoftwarePrinter repository root before finishing changes:
 
 Mechanically enforces:
   1. Boot Token Budget: PRINTER.md <= 700 words, AGENTS.md <= 120 words
-  2. Portable SKILL.md Frontmatter: only shared Agent Skills keys (name, description),
-     name matches parent folder, concise description (<= 260 chars)
+  2. Portable & Pointer-Pure SKILL.md: only shared Agent Skills keys (name, description),
+     name matches parent folder, concise description (<= 260 chars), lean body (<= 180 words),
+     and explicit canonical spec link (core/ or evolution/) to prevent 2-hop summary drift
   3. Routing Completeness: every skill in skills/ and playbook in playbooks/
      is referenced in PRINTER.md
   4. Internal Markdown Link Integrity: relative links resolve to existing files/dirs
@@ -25,6 +26,7 @@ SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
 
 PRINTER_MAX_WORDS = 700
 AGENTS_MAX_WORDS = 120
+SKILL_MAX_WORDS = 180
 SKILL_DESC_MAX_CHARS = 260
 ALLOWED_SKILL_KEYS = {"name", "description"}
 
@@ -151,6 +153,15 @@ def check_skills(root: pathlib.Path) -> list[str]:
         elif len(desc) > SKILL_DESC_MAX_CHARS:
             issues.append(
                 f"[Skills] {rel}: description is {len(desc)} chars (budget <= {SKILL_DESC_MAX_CHARS})"
+            )
+        word_count = len(text.split())
+        if word_count > SKILL_MAX_WORDS:
+            issues.append(
+                f"[Skills] {rel}: {word_count} words (budget <= {SKILL_MAX_WORDS} to keep skills pointer-pure)"
+            )
+        if "../../core/" not in text and "../../evolution/" not in text:
+            issues.append(
+                f"[Skills] {rel}: missing explicit link to canonical spec in core/ or evolution/"
             )
     return issues
 

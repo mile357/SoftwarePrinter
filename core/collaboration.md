@@ -62,11 +62,18 @@ Software is built through lightweight **Compound Engineering** (inspired by [Eve
 
 ---
 
-## 4. Long-Session & Context-Compaction Hygiene
+## 4. Long-Session, Multi-Session & Context-Compaction Hygiene
 
+### Re-Anchoring After Long Sessions or Compaction
 In long, multi-hour coding sessions (or after automatic context compaction):
-- **Re-anchor before major edits**: Re-read [`../PRINTER.md`](../PRINTER.md) and the project's `docs/CONTRACTS.md` so core constraints don't silently drift out of context.
+- **Re-anchor before major edits**: Re-read [`../PRINTER.md`](../PRINTER.md), `docs/CONTRACTS.md`, and `docs/ACTIVE_PLAN.md` (if present) so both core constraints and active task state stay crisp.
 - **Verify current state on disk**: Never rely on stale memory of line numbers, asset versions (`?v=N`), or schema columns after compaction — inspect the live files.
+
+### Ephemeral Operational State Plane (`docs/ACTIVE_PLAN.md`)
+For **multi-session slices, multi-day phases, or high-risk migrations** (never for trivial 1-session fixes):
+- **Create inside the active project** using [`../templates/PLAN_TEMPLATE.md`](../templates/PLAN_TEMPLATE.md): capture Goal, Key Decisions (mini-ADRs), Checklist, Open Questions, and an append-only dated Execution Log.
+- **Resume cleanly**: At the start of a resumed session, read `docs/ACTIVE_PLAN.md` alongside `docs/CONTRACTS.md` to recover exact progress without re-deriving past decisions.
+- **Distill & Delete on Closeout**: Once the slice/phase ships, **(1)** promote lasting invariants and key architectural "why" decisions into `docs/CONTRACTS.md`, **(2)** capture recurring gotchas in `docs/solutions/` via [`../skills/compound-save/SKILL.md`](../skills/compound-save/SKILL.md), and **(3)** **delete `docs/ACTIVE_PLAN.md`** so stale completed plans never pollute future searches (Git history preserves the archive).
 
 ---
 

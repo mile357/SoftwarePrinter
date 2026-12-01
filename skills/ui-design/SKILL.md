@@ -5,19 +5,14 @@ description: "Apply SoftwarePrinter UI/UX standards (Steve Krug, Content Not Chr
 
 # UI Design Skill
 
-Use this workflow whenever designing, modifying, or auditing any user-facing interface, layout, component, visual system, or UI copy.
+> **Mandatory Load Gate**: Do **not** design or edit UI from this shim alone. Read the canonical spec(s) below before acting.
 
-## Procedure
+## 1. Load Canonical Specs
+- **Always read**: [`../../core/design-philosophy.md`](../../core/design-philosophy.md)
+- **If touchscreens, tablets, kiosks, or mobile companions are in scope**: [`../../playbooks/touchscreen-kiosk.md`](../../playbooks/touchscreen-kiosk.md)
+- **If weighing visual-system trade-offs**: [`../../evolution/DESIGN_EVOLUTION.md`](../../evolution/DESIGN_EVOLUTION.md)
 
-1. **Load Canonical Reference**: Read [`../../core/design-philosophy.md`](../../core/design-philosophy.md).
-   - If the target includes touchscreens, tablets, kiosks, or mobile companions, also read [`../../playbooks/touchscreen-kiosk.md`](../../playbooks/touchscreen-kiosk.md).
-   - If weighing a major aesthetic trade-off (e.g., multi-theme vs. cohesive system), also scan [`../../evolution/DESIGN_EVOLUTION.md`](../../evolution/DESIGN_EVOLUTION.md).
-2. **Run the Pre-Code Mechanical Test (Before Editing)**:
-   - Reject 1-to-1 backend endpoint/enum mirroring (`Preview` buttons, artificial `Single / Pair` toggles).
-   - Enforce *One Surface, Not Two*, *Selection IS Preview*, *Data Shape Over Modes*, and *Spatial Stability* (never teleport or swap buttons in place).
-   - Check *Zero Double-Gate Tax* and *Content, Not Chrome* (everyday views show daily-use content only; admin/destructive actions stay inside contextual drawers).
-3. **Check UI Blind Spots**:
-   - **Discoverability (Blind Spot 2)**: Would a first-time user looking at a *populated* view know how to act without a manual?
-   - **Hardware Ergonomics (Blind Spot 3)**: `>= 44px` touch targets, tap-first controls over typing syntax strings, safe nested scroll containment (`pan-x pan-y`), and `inputmode`.
-4. **Co-Architect Pause**: If the Builder asked an open-ended UI/UX question, make **zero edits** and present trade-offs + recommendation first.
-5. **Verify**: Ensure strict CSP compliance (no inline `<script>` or `on*=` attributes), WCAG contrast, and `scripts/audit_baseline.py` pass.
+## 2. Execution & Verification Gates
+1. Run the Pre-Code Mechanical Test and check Blind Spots 2 & 3 (`discoverability`, `hardware ergonomics`) from the loaded specs before editing.
+2. If the Builder asked an open-ended UI/UX question, make **zero edits** and output trade-offs + recommendation first.
+3. Verify strict CSP, WCAG contrast, and `python3 scripts/audit_baseline.py .` (if present).

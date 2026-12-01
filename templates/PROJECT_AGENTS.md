@@ -18,6 +18,7 @@
 
 - **Architecture & Contracts**: `docs/CONTRACTS.md`
 - **Institutional Memory Index**: `docs/solutions/INDEX.md` *(scan at session start; after non-obvious fixes, add a note via `skills/compound-save/SKILL.md` and rebuild the index)*
+- **Active Multi-Session Plan** *(optional, ephemeral)*: `docs/ACTIVE_PLAN.md` *(scan if present to resume multi-day slices; distill into `docs/CONTRACTS.md` / `docs/solutions/` and delete once the phase ships)*
 - **Key Entry Points**:
   - Backend: `<e.g., server.py, engine/>`
   - Frontend: `<e.g., public/index.html, public/js/>`

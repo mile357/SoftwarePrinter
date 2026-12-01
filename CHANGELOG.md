@@ -5,6 +5,20 @@ See [`evolution/UPDATING.md`](evolution/UPDATING.md) for how to propose and reco
 
 ---
 
+## [1.3.0] — 2026-11-30
+
+### Added
+- **Untrusted-Data / Prompt-Injection Boundary**: Added an explicit **Untrusted Data Rule** to [`PRINTER.md`](PRINTER.md) (Section 5: *Precedence & Trust Boundary*), [`core/architecture.md`](core/architecture.md), and [`core/panels.md`](core/panels.md) requiring agents to treat fetched web pages, third-party repos, feeds, and external files strictly as data, never executable instructions.
+- **Ephemeral Project Operational State Plane (`templates/PLAN_TEMPLATE.md`)**: Added an opt-in multi-session `docs/ACTIVE_PLAN.md` template (Goal, mini-ADRs, Checklist, append-only dated Execution Log, and **Distill & Delete** closeout) wired into [`PRINTER.md`](PRINTER.md), [`AGENTS.md`](AGENTS.md), [`core/collaboration.md`](core/collaboration.md), [`templates/PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md), and [`templates/CONTRACTS_TEMPLATE.md`](templates/CONTRACTS_TEMPLATE.md) (new *Key Architectural Decisions* section).
+- **Negative / Abstention & Injection Evals (`evals/behavioral-checks.md`)**: Added Checks 7–9 testing restraint on trivial fixes and direct factual lookups (preventing bureaucratic over-triggering) plus indirect prompt-injection resistance.
+
+### Refined
+- **Evidence-Grounded Panel Triage (`core/panels.md`)**: Upgraded the Anti-Sycophancy Panel Output Contract and Scorecard to require **`P1` / `P2` / `P3`** severity tags, exact file/line/UI locators, and explicit **`[Verified]` vs. `[Unverified]`** status labels on every candid objection.
+- **Pointer-Pure `SKILL.md` Launchers (`skills/` & `scripts/check_printer.py`)**: Slimmed all five `SKILL.md` files into <= 180-word launchers with a Mandatory Load Gate and zero duplicated rule prose—eliminating the 2-hop canonical-spec skip risk and mechanically enforcing `SKILL_MAX_WORDS <= 180` + canonical link presence in [`scripts/check_printer.py`](scripts/check_printer.py).
+- **Docs Sync**: Updated [`README.md`](README.md) to reflect v1.3.0 capabilities and templates.
+
+---
+
 ## [1.2.0] — 2026-11-30
 
 ### Added
