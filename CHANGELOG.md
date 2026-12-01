@@ -5,6 +5,21 @@ See [`evolution/UPDATING.md`](evolution/UPDATING.md) for how to propose and reco
 
 ---
 
+## [1.2.0] — 2026-11-30
+
+### Added
+- **Portable Agent Skills (`skills/`)**: Added five model-agnostic skills (`ui-design`, `architecture`, `review-panel`, `compound-save`, `blind-spot-audit`) using strictly shared `name` + `description` YAML frontmatter—auto-discovered natively in Antigravity, Claude Code, Codex, and Cursor while remaining plain-Markdown routable from [`PRINTER.md`](PRINTER.md).
+- **Deterministic Self-Validator (`scripts/check_printer.py`)**: Mechanically enforces boot word/token budgets (`PRINTER.md` <= 700 words, `AGENTS.md` <= 120 words), portable `SKILL.md` frontmatter, routing table completeness, relative Markdown link integrity, and secret/machine-path hygiene.
+- **Behavioral Acceptance Evals (`evals/behavioral-checks.md`)**: Added six unprimed fresh-chat test prompts with explicit pass/fail rubrics to catch instruction regressions and silent model drift.
+- **Scalable Memory Indexing & Pre-Commit Hook (`templates/`)**: Added [`templates/build_solution_index.py`](templates/build_solution_index.py) (O(1) `docs/solutions/INDEX.md` generator with `--check` mode) and [`templates/pre-commit.sh`](templates/pre-commit.sh) (deterministic Git hook template).
+
+### Refined
+- **~70% Turn-1 Boot Reduction (`AGENTS.md` & `PRINTER.md`)**: Slimmed mandatory turn-1 boot from 2,362 words (~3.1k tokens) to 699 words (~920 tokens) by keeping only `PRINTER.md` mandatory at session start and routing detailed `core/*.md` / `playbooks/*.md` references on demand through `skills/`.
+- **Readiness Gate & Memory Governance**: Added the `Proceed` / `Proceed with condition` / `Pause` Readiness Gate to [`PRINTER.md`](PRINTER.md) and [`core/collaboration.md`](core/collaboration.md); added the 4-way **Stale-Knowledge Triage** (*Duplicate / Contradiction / Superseded / Complementary*), **Data-Classification & Privacy Boundaries**, and structured metadata (`Date established`, `Status`, `Confidence`, `Trigger`) to [`evolution/UPDATING.md`](evolution/UPDATING.md) and [`templates/SOLUTION_NOTE.md`](templates/SOLUTION_NOTE.md).
+- **Docs & Project Starter Sync**: Updated [`templates/PROJECT_AGENTS.md`](templates/PROJECT_AGENTS.md) and [`README.md`](README.md) to match the lean boot, portable skills, and deterministic tooling.
+
+---
+
 ## [1.1.0] — 2026-11-30
 
 ### Added

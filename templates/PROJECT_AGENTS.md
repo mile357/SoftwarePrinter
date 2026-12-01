@@ -1,6 +1,6 @@
 # AGENTS.md — <Project Name>
 
-> **Global Operating System**: This project follows **[SoftwarePrinter](https://github.com/mile357/SoftwarePrinter)** (read `PRINTER.md` first, then load `core/collaboration.md`, `core/blind-spots.md`, and task-relevant `core/*.md` / `playbooks/*.md` files).
+> **Global Operating System**: This project follows **[SoftwarePrinter](https://github.com/mile357/SoftwarePrinter)** (boot from `PRINTER.md` only; load portable `skills/*/SKILL.md` and `core/*.md` / `playbooks/*.md` on demand when triggered).
 >
 > This file contains **only project-specific rules, paths, and verification gates** that extend or specialize SoftwarePrinter.
 
@@ -16,8 +16,8 @@
 
 ## 2. Project-Specific Sources of Truth
 
-- **Architecture & Contracts**: [`docs/CONTRACTS.md`](docs/CONTRACTS.md)
-- **Institutional Memory**: [`docs/solutions/README.md`](docs/solutions/README.md) *(scan before non-trivial changes; add a note after non-obvious fixes)*
+- **Architecture & Contracts**: `docs/CONTRACTS.md`
+- **Institutional Memory Index**: `docs/solutions/INDEX.md` *(scan at session start; after non-obvious fixes, add a note via `skills/compound-save/SKILL.md` and rebuild the index)*
 - **Key Entry Points**:
   - Backend: `<e.g., server.py, engine/>`
   - Frontend: `<e.g., public/index.html, public/js/>`
@@ -36,8 +36,10 @@ python3 -m unittest discover -s tests -v
 # Baseline mechanical audit (copied from SoftwarePrinter templates/audit_baseline.py)
 # python3 scripts/audit_baseline.py .
 
-# Additional project-specific validators (if any)
-# python3 scripts/validate_...
+# Solution memory index parity (copied from SoftwarePrinter templates/build_solution_index.py)
+# python3 scripts/build_solution_index.py --check docs/solutions
+
+# Optional: install deterministic pre-commit hook from SoftwarePrinter templates/pre-commit.sh
 ```
 
 - **Asset Cache-Busting Files** *(if applicable — keep `?v=N` in sync across all of these)*:

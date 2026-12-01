@@ -37,18 +37,27 @@
 - **Stop & Clarify on Irreversible Ambiguity**:
   - If a requirement has genuinely ambiguous UX or data-model implications (not trivial defaults), ask a crisp clarifying question *before* making irreversible assumptions.
 
+### Readiness / Confidence Gate *(Before Non-Trivial Execution)*
+Before starting a large vertical slice, schema migration, or irreversible change, run a 2–3 line evidence-based readiness check (plain language; skip arbitrary numeric confidence percentages):
+- Separate **verified facts** (read on disk/tested), **assumptions**, and **unknowns**.
+- Emit one clear status:
+  - **Proceed** — evidence supports execution and no material gap blocks it.
+  - **Proceed with condition** — safe to execute with a named safeguard or constraint.
+  - **Pause for `[specific missing input]`** — that missing input could materially change the design or risk data loss.
+
 ---
 
 ## 3. The Compound Engineering Loop
 
 Software is built through lightweight **Compound Engineering** (inspired by [Every](https://every.to)) rather than throwaway "vibe coding":
 
-1. **Check Institutional Memory First**: Scan the project's `docs/solutions/README.md` and `docs/CONTRACTS.md` before designing or editing.
+1. **Check Institutional Memory First**: Scan the project's `docs/solutions/INDEX.md` (or `docs/solutions/README.md`) and `docs/CONTRACTS.md` before designing or editing.
 2. **Co-Architect & Stress-Test**: Weigh trade-offs, run the UI/UX Pre-Code Mechanical Test ([`design-philosophy.md`](design-philosophy.md)), and convene a Review Panel ([`panels.md`](panels.md)) for non-trivial changes.
-3. **Map Edge Cases Up Front**: Explicitly list boundary states, collisions, and failure paths before coding.
+3. **Map Edge Cases & Check Readiness**: Explicitly list boundary states, collisions, and failure paths, and pass the Readiness Gate before coding.
 4. **Implement & Verify End-to-End**: Check all 4 blind spots ([`blind-spots.md`](blind-spots.md)), run automated tests, validators, and mechanical baseline checks.
-5. **Compound the Learning**:
-   - **Project-specific gotcha?** Add a note in `docs/solutions/` using [`../templates/SOLUTION_NOTE.md`](../templates/SOLUTION_NOTE.md).
+5. **Compound the Learning** *(via [`../skills/compound-save/SKILL.md`](../skills/compound-save/SKILL.md))*:
+   - Run the **4-way Stale-Knowledge Triage** (*Duplicate / Contradiction / Superseded / Complementary*) before writing.
+   - **Project-specific gotcha?** Add a note in `docs/solutions/` using [`../templates/SOLUTION_NOTE.md`](../templates/SOLUTION_NOTE.md) and refresh `docs/solutions/INDEX.md`.
    - **Universal principle or stack gotcha?** Propose a SoftwarePrinter update per [`../evolution/UPDATING.md`](../evolution/UPDATING.md).
 
 ---
